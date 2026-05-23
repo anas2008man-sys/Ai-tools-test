@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نخبة AI — منصة الذكاء الاصطناعي العربية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #05050e;
+  --surface: #0c0c1e;
+  --surface2: #11112a;
+  --accent: #4f8ef7;
+  --accent2: #00e5c0;
+  --accent3: #f74f8e;
+  --accent4: #f7a94f;
+  --text: #eeeeff;
+  --text-muted: #6e6e90;
+  --border: rgba(79,142,247,0.13);
+  --glow: rgba(79,142,247,0.25);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family:'Tajawal',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
+
+/* BG */
+.bg-scene { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.orb { position:absolute; border-radius:50%; filter:blur(90px); opacity:0.10; animation:drift 25s ease-in-out infinite; }
+.orb1 { width:700px;height:700px;background:#4f8ef7;top:-250px;right:-200px;animation-delay:0s; }
+.orb2 { width:500px;height:500px;background:#00e5c0;bottom:-150px;left:-100px;animation-delay:-9s; }
+.orb3 { width:350px;height:350px;background:#f74f8e;top:40%;left:25%;animation-delay:-17s; }
+.grid-bg { position:absolute;inset:0;background-image:linear-gradient(rgba(79,142,247,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(79,142,247,0.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,black,transparent); }
+@keyframes drift { 0%,100%{transform:translate(0,0)scale(1)}33%{transform:translate(40px,-50px)scale(1.08)}66%{transform:translate(-25px,30px)scale(0.94)} }
+
+/* NAV */
+nav { position:fixed;top:0;right:0;left:0;z-index:300;padding:18px 48px;display:flex;justify-content:space-between;align-items:center;background:rgba(5,5,14,0.75);backdrop-filter:blur(24px);border-bottom:1px solid var(--border); }
+.logo { font-family:'Cairo',sans-serif;font-size:1.55rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent; }
+.logo sup { font-size:0.55rem;font-weight:400;opacity:0.6;-webkit-text-fill-color:rgba(79,142,247,0.7); }
+.nav-links { display:flex;gap:28px;align-items:center; }
+.nav-links a { color:var(--text-muted);text-decoration:none;font-size:0.9rem;transition:color 0.2s; }
+.nav-links a:hover { color:var(--text); }
+.nav-btn { background:linear-gradient(135deg,var(--accent),#6fa8ff);color:white!important;padding:9px 22px;border-radius:50px;font-weight:700;font-size:0.85rem;box-shadow:0 0 18px var(--glow);transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1)!important; }
+.nav-btn:hover { transform:translateY(-2px)scale(1.04)!important;box-shadow:0 0 30px var(--glow)!important; }
+
+/* HERO */
+.hero { min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 24px 80px;position:relative;z-index:1; }
+.badge { display:inline-flex;align-items:center;gap:8px;background:rgba(79,142,247,0.12);border:1px solid rgba(79,142,247,0.35);padding:8px 22px;border-radius:50px;font-size:0.82rem;color:#8ab8ff;margin-bottom:30px;animation:fadeUp 0.6s ease both; }
+.badge-dot { width:7px;height:7px;background:var(--accent2);border-radius:50%;animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.7)} }
+.hero h1 { font-family:'Cairo',sans-serif;font-size:clamp(2.8rem,6.5vw,5.2rem);font-weight:900;line-height:1.1;margin-bottom:22px;animation:fadeUp 0.7s 0.1s ease both; }
+.grad { background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent; }
+.grad2 { background:linear-gradient(135deg,var(--accent3),var(--accent4));-webkit-background-clip:text;-webkit-text-fill-color:transparent; }
+.hero p { font-size:1.15rem;color:var(--text-muted);max-width:540px;margin:0 auto 40px;line-height:1.85;animation:fadeUp 0.7s 0.2s ease both; }
+.hero-btns { display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.7s 0.3s ease both; }
+.btn { cursor:pointer;border:none;font-family:'Cairo',sans-serif;font-weight:700;font-size:0.95rem;border-radius:14px;padding:13px 30px;transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden; }
+.btn-p { background:linear-gradient(135deg,var(--accent),#6fa8ff);color:white;box-shadow:0 4px 22px var(--glow); }
+.btn-p:hover { transform:translateY(-3px)scale(1.03);box-shadow:0 8px 36px var(--glow); }
+.btn-p:active { transform:scale(0.97); }
+.btn-g { background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--text); }
+.btn-g:hover { background:rgba(255,255,255,0.09);transform:translateY(-2px); }
+
+/* STATS */
+.stats-strip { position:relative;z-index:1;padding:0 40px 70px; }
+.stats-inner { max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);border-radius:22px;overflow:hidden; }
+.stat { background:var(--surface);padding:36px 20px;text-align:center; }
+.stat-n { font-family:'Cairo',sans-serif;font-size:2.4rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block; }
+.stat-l { color:var(--text-muted);font-size:0.85rem;margin-top:5px; }
+
+/* CATEGORIES */
+.section { position:relative;z-index:1;padding:80px 40px; }
+.cats-tabs { display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:48px; }
+.cat-tab { padding:10px 24px;border-radius:50px;border:1px solid var(--border);background:transparent;color:var(--text-muted);cursor:pointer;font-family:'Cairo',sans-serif;font-weight:600;font-size:0.9rem;transition:all 0.25s; }
+.cat-tab.active,.cat-tab:hover { background:var(--accent);border-color:var(--accent);color:white; }
+.section-head { text-align:center;margin-bottom:56px; }
+.sec-label { font-size:0.75rem;font-weight:700;letter-spacing:3px;color:var(--accent);display:block;margin-bottom:12px; }
+.sec-title { font-family:'Cairo',sans-serif;font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:900;margin-bottom:10px; }
+.sec-sub { color:var(--text-muted);font-size:1.05rem; }
+
+/* TOOLS GRID */
+.tools-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;max-width:1200px;margin:0 auto; }
+.tool-card { background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:28px;cursor:pointer;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden; }
+.tool-card:hover { transform:translateY(-7px);border-color:rgba(79,142,247,0.45); }
+.tool-card:hover .t-arrow { transform:translateX(-6px);opacity:1; }
+.t-icon { width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:18px; }
+.tool-card h3 { font-family:'Cairo',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:8px; }
+.tool-card p { color:var(--text-muted);font-size:0.9rem;line-height:1.7;margin-bottom:18px; }
+.t-tags { display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px; }
+.t-tag { padding:3px 11px;border-radius:50px;font-size:0.72rem;font-weight:600; }
+.t-footer { display:flex;justify-content:space-between;align-items:center; }
+.t-cat { font-size:0.78rem;color:var(--text-muted); }
+.t-arrow { color:var(--accent);font-size:1rem;opacity:0.25;transition:all 0.3s; }
+
+/* card themes */
+.tc-blue .t-icon{background:rgba(79,142,247,0.13)}.tc-blue:hover{box-shadow:0 18px 55px rgba(79,142,247,0.18)}
+.tc-teal .t-icon{background:rgba(0,229,192,0.1)}.tc-teal:hover{box-shadow:0 18px 55px rgba(0,229,192,0.13)}
+.tc-pink .t-icon{background:rgba(247,79,142,0.1)}.tc-pink:hover{box-shadow:0 18px 55px rgba(247,79,142,0.14)}
+.tc-orange .t-icon{background:rgba(247,169,79,0.1)}.tc-orange:hover{box-shadow:0 18px 55px rgba(247,169,79,0.14)}
+.tc-purple .t-icon{background:rgba(145,79,247,0.12)}.tc-purple:hover{box-shadow:0 18px 55px rgba(145,79,247,0.17)}
+.tc-green .t-icon{background:rgba(79,247,120,0.09)}.tc-green:hover{box-shadow:0 18px 55px rgba(79,247,120,0.11)}
+.tc-red .t-icon{background:rgba(247,79,79,0.1)}.tc-red:hover{box-shadow:0 18px 55px rgba(247,79,79,0.13)}
+.tc-yellow .t-icon{background:rgba(247,229,79,0.09)}.tc-yellow:hover{box-shadow:0 18px 55px rgba(247,229,79,0.1)}
+
+/* hidden categories */
+.tool-card[data-cat] { display:none; }
+.tool-card.cat-visible { display:block; }
+
+/* MODAL */
+.modal-overlay { position:fixed;inset:0;z-index:400;background:rgba(0,0,0,0.82);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px; }
+.modal-overlay.open { display:flex; }
+.modal { background:var(--surface);border:1px solid var(--border);border-radius:26px;width:100%;max-width:680px;max-height:92vh;overflow-y:auto;padding:36px;position:relative;animation:mIn 0.38s cubic-bezier(0.34,1.56,0.64,1); }
+@keyframes mIn { from{opacity:0;transform:scale(0.9)translateY(24px)}to{opacity:1;transform:none} }
+.m-close { position:absolute;top:18px;left:18px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:white;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s; }
+.m-close:hover { background:rgba(247,79,142,0.3);transform:scale(1.1); }
+.m-head { margin-bottom:24px; }
+.m-head h2 { font-family:'Cairo',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:5px; }
+.m-head p { color:var(--text-muted);font-size:0.9rem; }
+.inp-grp { margin-bottom:18px; }
+.inp-grp label { display:block;font-size:0.85rem;font-weight:600;color:var(--text-muted);margin-bottom:9px; }
+.ai-inp,.ai-sel { width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:13px;color:var(--text);font-family:'Tajawal',sans-serif;font-size:0.95rem;padding:13px 16px;resize:vertical;outline:none;transition:border-color 0.2s; }
+.ai-inp:focus,.ai-sel:focus { border-color:var(--accent); }
+.chips { display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px; }
+.chip { padding:8px 18px;border-radius:50px;font-size:0.83rem;font-weight:600;border:1px solid var(--border);background:transparent;color:var(--text-muted);cursor:pointer;transition:all 0.2s;font-family:'Tajawal',sans-serif; }
+.chip.active,.chip:hover { background:var(--accent);border-color:var(--accent);color:white; }
+.res-box { background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:22px;min-height:110px;font-size:0.92rem;line-height:1.9;color:var(--text);white-space:pre-wrap;display:none;position:relative;margin-top:18px; }
+.res-box.show { display:block; }
+.copy-b { position:absolute;top:10px;left:10px;background:rgba(79,142,247,0.18);border:1px solid rgba(79,142,247,0.35);color:#8ab8ff;border-radius:7px;padding:5px 13px;font-size:0.78rem;cursor:pointer;transition:all 0.2s;font-family:'Tajawal',sans-serif; }
+.copy-b:hover { background:var(--accent);color:white; }
+.load-bar { height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));border-radius:3px;animation:lAnim 1.4s ease infinite;margin-top:14px;display:none; }
+.load-bar.show { display:block; }
+@keyframes lAnim { 0%{transform:scaleX(0.1);transform-origin:right}50%{transform:scaleX(1);transform-origin:right}51%{transform-origin:left}100%{transform:scaleX(0.1);transform-origin:left} }
+
+/* MEDICAL disclaimer */
+.med-note { background:rgba(247,79,142,0.08);border:1px solid rgba(247,79,142,0.25);border-radius:12px;padding:12px 16px;font-size:0.82rem;color:#ff9cc0;margin-bottom:18px;line-height:1.6; }
+
+/* CHAT */
+#chat-hist,#med-hist { max-height:280px;overflow-y:auto;margin-bottom:16px;display:flex;flex-direction:column;gap:10px; }
+.bubble-user { align-self:flex-end;background:rgba(79,142,247,0.18);border:1px solid rgba(79,142,247,0.28);border-radius:16px 16px 4px 16px;padding:11px 15px;max-width:80%;font-size:0.88rem;line-height:1.65; }
+.bubble-ai { align-self:flex-start;background:var(--surface2);border:1px solid var(--border);border-radius:16px 16px 16px 4px;padding:11px 15px;max-width:85%;font-size:0.88rem;line-height:1.65; }
+.bubble-ai .ai-label { font-size:0.72rem;color:var(--accent);font-weight:700;margin-bottom:5px; }
+
+/* FOOTER */
+footer { text-align:center;padding:44px 24px;border-top:1px solid var(--border);color:var(--text-muted);font-size:0.85rem;position:relative;z-index:1; }
+footer strong { color:var(--accent); }
+
+/* ANIMS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none} }
+.reveal { opacity:0;transform:translateY(36px);transition:all 0.75s cubic-bezier(0.22,1,0.36,1); }
+.reveal.vis { opacity:1;transform:none; }
+.d1{transition-delay:0.08s}.d2{transition-delay:0.16s}.d3{transition-delay:0.24s}.d4{transition-delay:0.32s}
+
+@media(max-width:768px){
+  nav{padding:14px 18px}.nav-links{display:none}
+  .section{padding:60px 18px}.stats-inner{grid-template-columns:repeat(2,1fr)}
+  .modal{padding:24px 18px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-scene">
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  <div class="grid-bg"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">نخبة <sup>AI</sup></div>
+  <div class="nav-links">
+    <a href="#tools">الأدوات</a>
+    <a href="#medical">الطبي</a>
+    <a href="#about">عن المنصة</a>
+    <a href="#" class="nav-btn">ابدأ مجاناً</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="badge"><span class="badge-dot"></span> منصة الذكاء الاصطناعي الأولى عربياً</div>
+    <h1>أدوات ذكاء اصطناعي<br><span class="grad">تتحدث عربي</span></h1>
+    <p>منصة متكاملة من الأدوات الذكية للكتابة والطب والترجمة والتحليل — كل ما تحتاجه في مكان واحد، باللغة العربية.</p>
+    <div class="hero-btns">
+      <button class="btn btn-p" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">استكشف الأدوات ←</button>
+      <button class="btn btn-g">شاهد كيف تعمل</button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner reveal">
+    <div class="stat"><span class="stat-n">٩</span><div class="stat-l">أداة ذكية</div></div>
+    <div class="stat"><span class="stat-n">٤</span><div class="stat-l">فئات متخصصة</div></div>
+    <div class="stat"><span class="stat-n">٢٤/٧</span><div class="stat-l">متاح دائماً</div></div>
+    <div class="stat"><span class="stat-n">١٠٠٪</span><div class="stat-l">عربي أصيل</div></div>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<section class="section" id="tools">
+  <div class="section-head">
+    <span class="sec-label reveal">— الأدوات —</span>
+    <h2 class="sec-title reveal d1">أدوات لكل <span class="grad">احتياج</span></h2>
+    <p class="sec-sub reveal d2">اختر الفئة التي تريدها وابدأ مباشرة</p>
+  </div>
+
+  <!-- Category Tabs -->
+  <div class="cats-tabs reveal d3">
+    <button class="cat-tab active" onclick="filterCat('all',this)">🌟 الكل</button>
+    <button class="cat-tab" onclick="filterCat('writing',this)">✍️ الكتابة</button>
+    <button class="cat-tab" onclick="filterCat('medical',this)">🩺 الطبي</button>
+    <button class="cat-tab" onclick="filterCat('language',this)">🌐 اللغة</button>
+    <button class="cat-tab" onclick="filterCat('business',this)">💼 الأعمال</button>
+  </div>
+
+  <div class="tools-grid" id="tools-grid">
+
+    <!-- WRITING -->
+    <div class="tool-card tc-blue cat-visible reveal" data-cat="writing" onclick="openTool('writer')">
+      <div class="t-icon">✍️</div>
+      <h3>كاتب المحتوى</h3>
+      <p>اكتب مقالات ومنشورات سوشيال ميديا وإعلانات احترافية بضغطة واحدة.</p>
+      <div class="t-tags">
+        <span class="t-tag" style="background:rgba(79,142,247,0.13);color:#8ab8ff">مقالات</span>
+        <span class="t-tag" style="background:rgba(79,142,247,0.13);color:#8ab8ff">منشورات</span>
+      </div>
+      <div class="t-footer"><span class="t-cat">✍️ الكتابة</span><span class="t-arrow">←</span></div>
+    </div>
+
+    <div class="tool-card tc-purple cat-visible reveal d1" data-cat="writing" onclick="openTool('improver')">
+      <div class="t-icon">✨</div>
+      <h3>محسّن النصوص</h3>
+      <p>الصق أي نص وسيُحسَّن لغوياً وأسلوبياً ليصبح أكثر احترافية وإقناعاً.</p>
+      <div class="t-tags">
+        <span class="t-tag" style="background:rgba(145,79,247,0.13);color:#b38aff">تدقيق</span>
+        <span class="t-tag" style="background:rgba(145,79,247,0.13);color:#b38aff">تنسيق</span>
+      </div>
+      <div class="t-footer"><span class="t-cat">✍️ الكتابة</span><span class="t-arrow">←</span></div>
+    </div>
+
+    <div class="tool-card tc-orange cat-visible reveal d2" data-cat="writing" onclick="openTool('ideas')">
+      <div class="t-icon">💡</div>
+      <h3>مولّد الأفكار</h3>
+      <p>أخبرنا عن مشروعك وسنولّد أفكاراً إبداعية وعناوين جذابة لا تنتهي.</p>
+      <div class="t-tags">
+        <span class="t-tag" style="background:rgba(247,169,79,0.13);color:#ffc97a">إبداع</span>
+        <span class="t-tag" style="background:rgba(247,169,79,0.13);color:#ffc97a">محتوى</span>
+      </div>
+      <div class="t-footer"><span class="t-cat">✍️ الكتابة</span><span class="t-arrow">←</span></div>
+    </div>
+
+    <!-- MEDICAL -->
+    <div class="tool-card tc-pink cat-visible reveal" data-cat="medical" onclick="openTool('medical')" id="medical">
+      <div class="t-icon">🩺</div>
+      <h3>المستشار الطبي</h3>
+      <p>اسأل عن الأعراض والأدوية والصحة العامة واحصل على معلومات طبية موثوقة وواضحة.</p>
+      <div class="t-tags">
+        <span class="t-tag" style="background:rgba(247,79,142,0.13);color:#ff9cc0">أعراض</span>
+        <span class="t-tag" style="background:rgba(247,79,142,0.13);color:#ff9cc0">أدوية</span>
+        <span class="t-tag" style="background:rgba(247,79,142,0.13);color:#ff9cc0">صحة</span>
+      </div>
+      <div class="t-footer"><span class="t-cat">🩺 الطبي</span><span class="t-arrow">←</span></div>
+    </div>
+
+    <div class="tool-card tc-red cat-visible reveal d1" data-cat="medical" onclick="openTool('nutrition')">
+      <div class="t-icon">🥗</div>
+      <h3>مستشار التغذية</h3>
+      <p>احصل على خطة غذائية مخصصة وتحليل للسعرات الحرارية والقيمة الغذائية لوجباتك.</p>
+      <div class="t-tags">
+        <span class="t-tag" style="background:rgba(247,79,79,0.12);color:#ff9f9f">رجيم</span>
+        <span class="t-tag" style="background:rgba(247,79,79,0.12);color:#ff9f9f">تغذية</span>
+      </div>
+      <div class="t-footer"><span class="t-cat">🩺 الطبي</span><span class="t-arrow">←</span></div>
+    </div>
+
+    <!-- LANGUAGE -->
+    <div class="tool-card tc-teal cat-visible reveal" data-cat="language" onclick="openTool('translator')">
+      <div class="t-icon">🌐</div>
+      <h3>المترجم الذكي</h3>
+      <p>ترجمة دقيقة تحافظ على السياق والمعنى — تدعم أكثر من ٣٠ لغة عالمية.</p>
+      <div class="t-tags">
+        <span class="t-tag" style="background:rgba(0,229,192,0.1);color:#4dffd4">ترجمة</span>
+        <span class="t-tag" style="background:rgba(0,229,192,0.1);color:#4dffd4">لغات</span>
+      </div>
+      <div class="t-footer"><span class="t-cat">🌐 اللغة</span><span class="t-arrow">←</span></div>
+    </div>
+
+    <div class="tool-card tc-blue cat-visible reveal d1" data-cat="language" onclick="openTool('analyzer')">
+      <div class="t-icon">🔍</div>
+      <h3>محلل النصوص</h3>
+      <p>حلّل أي نص واستخرج منه الملخص والنقاط الرئيسية ومؤشرات الجودة في ثوانٍ.</p>
+      <div class="t-tags">
+        <span class="t-tag" style="background:rgba(79,142,247,0.13);color:#8ab8ff">تحليل</span>
+        <span class="t-tag" style="background:rgba(79,142,247,0.13);color:#8ab8ff">ملخص</span>
+      </div>
+      <div class="t-footer"><span class="t-cat">🌐 اللغة</span><span class="t-arrow">←</span></div>
+    </div>
+
+    <!-- BUSINESS -->
+    <div class="tool-card tc-green cat-visible reveal" data-cat="business" onclick="openTool('email')">
+      <div class="t-icon">📧</div>
+      <h3>كاتب الإيميلات</h3>
+      <p>اكتب رسائل بريد إلكتروني احترافية للعملاء والشركاء وفريق العمل بنبرة مثالية.</p>
+      <div class="t-tags">
+        <span class="t-tag" style="background:rgba(79,247,120,0.1);color:#8affa8">أعمال</span>
+        <span class="t-tag" style="background:rgba(79,247,120,0.1);color:#8affa8">بريد</span>
+      </div>
+      <div class="t-footer"><span class="t-cat">💼 الأعمال</span><span class="t-arrow">←</span></div>
+    </div>
+
+    <div class="tool-card tc-yellow cat-visible reveal d1" data-cat="business" onclick="openTool('assistant')">
+      <div class="t-icon">🤖</div>
+      <h3>المساعد الذكي</h3>
+      <p>محادثة مفتوحة مع مساعد ذكي يجيب على أي سؤال ويساعدك في أي مهمة بالعربية.</p>
+      <div class="t-tags">
+        <span class="t-tag" style="background:rgba(247,229,79,0.1);color:#ffe97a">محادثة</span>
+        <span class="t-tag" style="background:rgba(247,229,79,0.1);color:#ffe97a">مساعدة</span>
+      </div>
+      <div class="t-footer"><span class="t-cat">💼 الأعمال</span><span class="t-arrow">←</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="about">
+  <p>منصة <strong>نخبة AI</strong> — أدوات ذكاء اصطناعي متكاملة باللغة العربية</p>
+  <p style="margin-top:8px;font-size:0.78rem;opacity:0.5">جميع الأدوات للأغراض المعلوماتية فقط • استشر المختصين للقرارات المهمة</p>
+</footer>
+
+<!-- ============================== MODALS ============================== -->
+
+<!-- 1. WRITER -->
+<div class="modal-overlay" id="modal-writer">
+<div class="modal">
+  <button class="m-close" onclick="closeTool()">✕</button>
+  <div class="m-head"><h2>✍️ كاتب المحتوى</h2><p>اكتب محتوى احترافي في ثوانٍ</p></div>
+  <div class="inp-grp"><label>نوع المحتوى</label>
+    <div class="chips" id="wr-type">
+      <button class="chip active" onclick="sc(this,'wr-type')">مقال</button>
+      <button class="chip" onclick="sc(this,'wr-type')">منشور انستغرام</button>
+      <button class="chip" onclick="sc(this,'wr-type')">تغريدة</button>
+      <button class="chip" onclick="sc(this,'wr-type')">إعلان</button>
+      <button class="chip" onclick="sc(this,'wr-type')">وصف منتج</button>
+    </div>
+  </div>
+  <div class="inp-grp"><label>الموضوع أو الفكرة</label>
+    <textarea class="ai-inp" id="wr-topic" rows="4" placeholder="مثال: فوائد القراءة اليومية للنجاح المهني..."></textarea>
+  </div>
+  <div class="inp-grp"><label>الأسلوب</label>
+    <div class="chips" id="wr-style">
+      <button class="chip active" onclick="sc(this,'wr-style')">احترافي</button>
+      <button class="chip" onclick="sc(this,'wr-style')">ودّي</button>
+      <button class="chip" onclick="sc(this,'wr-style')">مقنع</button>
+      <button class="chip" onclick="sc(this,'wr-style')">ترفيهي</button>
+    </div>
+  </div>
+  <button class="btn btn-p" style="width:100%" onclick="runWriter()">✨ اكتب الآن</button>
+  <div class="load-bar" id="wr-load"></div>
+  <div class="res-box" id="wr-res"><button class="copy-b" onclick="cp('wr-res')">نسخ</button><div id="wr-res-t"></div></div>
+</div></div>
+
+<!-- 2. IMPROVER -->
+<div class="modal-overlay" id="modal-improver">
+<div class="modal">
+  <button class="m-close" onclick="closeTool()">✕</button>
+  <div class="m-head"><h2>✨ محسّن النصوص</h2><p>اجعل نصك أكثر احترافية وتأثيراً</p></div>
+  <div class="inp-grp"><label>النص الأصلي</label>
+    <textarea class="ai-inp" id="imp-text" rows="5" placeholder="الصق النص الذي تريد تحسينه..."></textarea>
+  </div>
+  <div class="inp-grp"><label>هدف التحسين</label>
+    <div class="chips" id="imp-goal">
+      <button class="chip active" onclick="sc(this,'imp-goal')">احترافية أعلى</button>
+      <button class="chip" onclick="sc(this,'imp-goal')">أقصر وأوضح</button>
+      <button class="chip" onclick="sc(this,'imp-goal')">إصلاح الأخطاء</button>
+      <button class="chip" onclick="sc(this,'imp-goal')">أسلوب إقناعي</button>
+      <button class="chip" onclick="sc(this,'imp-goal')">أكثر رسمية</button>
+    </div>
+  </div>
+  <button class="btn btn-p" style="width:100%" onclick="runImprover()">✨ حسّن الآن</button>
+  <div class="load-bar" id="imp-load"></div>
+  <div class="res-box" id="imp-res"><button class="copy-b" onclick="cp('imp-res')">نسخ</button><div id="imp-res-t"></div></div>
+</div></div>
+
+<!-- 3. IDEAS -->
+<div class="modal-overlay" id="modal-ideas">
+<div class="modal">
+  <button class="m-close" onclick="closeTool()">✕</button>
+  <div class="m-head"><h2>💡 مولّد الأفكار</h2><p>أفكار إبداعية لا تنضب لمشاريعك</p></div>
+  <div class="inp-grp"><label>مجالك أو مشروعك</label>
+    <textarea class="ai-inp" id="id-topic" rows="3" placeholder="مثال: قناة يوتيوب عن ريادة الأعمال للشباب العربي..."></textarea>
+  </div>
+  <div class="inp-grp"><label>نوع الأفكار المطلوبة</label>
+    <div class="chips" id="id-type">
+      <button class="chip active" onclick="sc(this,'id-type')">عناوين محتوى</button>
+      <button class="chip" onclick="sc(this,'id-type')">أسماء مشاريع</button>
+      <button class="chip" onclick="sc(this,'id-type')">حملات تسويقية</button>
+      <button class="chip" onclick="sc(this,'id-type')">أفكار منتجات</button>
+    </div>
+  </div>
+  <button class="btn btn-p" style="width:100%" onclick="runIdeas()">💡 ولّد الأفكار</button>
+  <div class="load-bar" id="id-load"></div>
+  <div class="res-box" id="id-res"><button class="copy-b" onclick="cp('id-res')">نسخ</button><div id="id-res-t"></div></div>
+</div></div>
+
+<!-- 4. MEDICAL CHAT -->
+<div class="modal-overlay" id="modal-medical">
+<div class="modal">
+  <button class="m-close" onclick="closeTool()">✕</button>
+  <div class="m-head"><h2>🩺 المستشار الطبي</h2><p>معلومات طبية موثوقة بالعربية</p></div>
+  <div class="med-note">⚠️ <strong>تنبيه مهم:</strong> هذه المعلومات للتوعية فقط ولا تُغني عن استشارة طبيب مختص. في حالات الطوارئ اتصل بالإسعاف فوراً.</div>
+  <div id="med-hist"></div>
+  <div class="inp-grp">
+    <textarea class="ai-inp" id="med-input" rows="3" placeholder="اكتب سؤالك الطبي هنا... مثال: ما أعراض ارتفاع ضغط الدم؟" onkeydown="medKey(event)"></textarea>
+  </div>
+  <div class="inp-grp"><label>التخصص الطبي</label>
+    <div class="chips" id="med-spec">
+      <button class="chip active" onclick="sc(this,'med-spec')">عام</button>
+      <button class="chip" onclick="sc(this,'med-spec')">قلب وأوعية</button>
+      <button class="chip" onclick="sc(this,'med-spec')">أطفال</button>
+      <button class="chip" onclick="sc(this,'med-spec')">جهاز هضمي</button>
+      <button class="chip" onclick="sc(this,'med-spec')">أعصاب</button>
+      <button class="chip" onclick="sc(this,'med-spec')">جلدية</button>
+    </div>
+  </div>
+  <button class="btn btn-p" style="width:100%;background:linear-gradient(135deg,#f74f8e,#ff8cb4);box-shadow:0 4px 22px rgba(247,79,142,0.3)" onclick="runMedical()">🩺 اسأل المستشار</button>
+  <div class="load-bar" id="med-load"></div>
+</div></div>
+
+<!-- 5. NUTRITION -->
+<div class="modal-overlay" id="modal-nutrition">
+<div class="modal">
+  <button class="m-close" onclick="closeTool()">✕</button>
+  <div class="m-head"><h2>🥗 مستشار التغذية</h2><p>خطة غذائية مخصصة لك</p></div>
+  <div class="inp-grp"><label>هدفك الصحي</label>
+    <div class="chips" id="nut-goal">
+      <button class="chip active" onclick="sc(this,'nut-goal')">خسارة وزن</button>
+      <button class="chip" onclick="sc(this,'nut-goal')">اكتساب عضلات</button>
+      <button class="chip" onclick="sc(this,'nut-goal')">صحة عامة</button>
+      <button class="chip" onclick="sc(this,'nut-goal')">ضبط السكر</button>
+    </div>
+  </div>
+  <div class="inp-grp"><label>تفاصيلك (العمر، الوزن، الطول، النشاط)</label>
+    <textarea class="ai-inp" id="nut-details" rows="3" placeholder="مثال: عمري 30 سنة، وزني 85 كجم، طولي 175 سم، نشاطي متوسط..."></textarea>
+  </div>
+  <div class="inp-grp"><label>أي حساسية أو قيود غذائية؟</label>
+    <textarea class="ai-inp" id="nut-restrict" rows="2" placeholder="مثال: لا آكل لحم الخنزير، حساسية من المكسرات..."></textarea>
+  </div>
+  <button class="btn btn-p" style="width:100%;background:linear-gradient(135deg,#f74f4f,#ff8080);box-shadow:0 4px 22px rgba(247,79,79,0.3)" onclick="runNutrition()">🥗 احصل على خطتك</button>
+  <div class="load-bar" id="nut-load"></div>
+  <div class="res-box" id="nut-res"><button class="copy-b" onclick="cp('nut-res')">نسخ</button><div id="nut-res-t"></div></div>
+</div></div>
+
+<!-- 6. TRANSLATOR -->
+<div class="modal-overlay" id="modal-translator">
+<div class="modal">
+  <button class="m-close" onclick="closeTool()">✕</button>
+  <div class="m-head"><h2>🌐 المترجم الذكي</h2><p>ترجمة دقيقة تحافظ على المعنى</p></div>
+  <div class="inp-grp"><label>النص المراد ترجمته</label>
+    <textarea class="ai-inp" id="tr-text" rows="5" placeholder="اكتب أو الصق النص هنا..."></textarea>
+  </div>
+  <div class="inp-grp"><label>اللغة المستهدفة</label>
+    <div class="chips" id="tr-lang">
+      <button class="chip active" onclick="sc(this,'tr-lang')">إنجليزي</button>
+      <button class="chip" onclick="sc(this,'tr-lang')">فرنسي</button>
+      <button class="chip" onclick="sc(this,'tr-lang')">ألماني</button>
+      <button class="chip" onclick="sc(this,'tr-lang')">إسباني</button>
+      <button class="chip" onclick="sc(this,'tr-lang')">تركي</button>
+      <button class="chip" onclick="sc(this,'tr-lang')">عربي فصيح</button>
+    </div>
+  </div>
+  <button class="btn btn-p" style="width:100%;background:linear-gradient(135deg,var(--accent2),#00ffcc);color:#003322;box-shadow:0 4px 22px rgba(0,229,192,0.3)" onclick="runTranslator()">🌐 ترجم الآن</button>
+  <div class="load-bar" id="tr-load"></div>
+  <div class="res-box" id="tr-res"><button class="copy-b" onclick="cp('tr-res')">نسخ</button><div id="tr-res-t"></div></div>
+</div></div>
+
+<!-- 7. ANALYZER -->
+<div class="modal-overlay" id="modal-analyzer">
+<div class="modal">
+  <button class="m-close" onclick="closeTool()">✕</button>
+  <div class="m-head"><h2>🔍 محلل النصوص</h2><p>استخرج أهم المعلومات من أي نص</p></div>
+  <div class="inp-grp"><label>النص للتحليل</label>
+    <textarea class="ai-inp" id="an-text" rows="6" placeholder="الصق النص الذي تريد تحليله..."></textarea>
+  </div>
+  <div class="inp-grp"><label>نوع التحليل</label>
+    <div class="chips" id="an-type">
+      <button class="chip active" onclick="sc(this,'an-type')">ملخص شامل</button>
+      <button class="chip" onclick="sc(this,'an-type')">النقاط الرئيسية</button>
+      <button class="chip" onclick="sc(this,'an-type')">تقييم الأسلوب</button>
+      <button class="chip" onclick="sc(this,'an-type')">تحليل المشاعر</button>
+    </div>
+  </div>
+  <button class="btn btn-p" style="width:100%" onclick="runAnalyzer()">🔍 حلّل الآن</button>
+  <div class="load-bar" id="an-load"></div>
+  <div class="res-box" id="an-res"><button class="copy-b" onclick="cp('an-res')">نسخ</button><div id="an-res-t"></div></div>
+</div></div>
+
+<!-- 8. EMAIL -->
+<div class="modal-overlay" id="modal-email">
+<div class="modal">
+  <button class="m-close" onclick="closeTool()">✕</button>
+  <div class="m-head"><h2>📧 كاتب الإيميلات</h2><p>رسائل بريد إلكتروني احترافية</p></div>
+  <div class="inp-grp"><label>غرض الإيميل</label>
+    <div class="chips" id="em-type">
+      <button class="chip active" onclick="sc(this,'em-type')">عرض تجاري</button>
+      <button class="chip" onclick="sc(this,'em-type')">شكر وتقدير</button>
+      <button class="chip" onclick="sc(this,'em-type')">طلب اجتماع</button>
+      <button class="chip" onclick="sc(this,'em-type')">متابعة</button>
+      <button class="chip" onclick="sc(this,'em-type')">اعتذار</button>
+    </div>
+  </div>
+  <div class="inp-grp"><label>تفاصيل الرسالة</label>
+    <textarea class="ai-inp" id="em-details" rows="4" placeholder="من أنت؟ لمن توجه الرسالة؟ ما الذي تريد قوله؟..."></textarea>
+  </div>
+  <div class="inp-grp"><label>النبرة</label>
+    <div class="chips" id="em-tone">
+      <button class="chip active" onclick="sc(this,'em-tone')">رسمي</button>
+      <button class="chip" onclick="sc(this,'em-tone')">ودّي</button>
+      <button class="chip" onclick="sc(this,'em-tone')">مقنع</button>
+    </div>
+  </div>
+  <button class="btn btn-p" style="width:100%;background:linear-gradient(135deg,#4ff778,#00cc55);color:#003311;box-shadow:0 4px 22px rgba(79,247,120,0.25)" onclick="runEmail()">📧 اكتب الإيميل</button>
+  <div class="load-bar" id="em-load"></div>
+  <div class="res-box" id="em-res"><button class="copy-b" onclick="cp('em-res')">نسخ</button><div id="em-res-t"></div></div>
+</div></div>
+
+<!-- 9. ASSISTANT (General Chat) -->
+<div class="modal-overlay" id="modal-assistant">
+<div class="modal">
+  <button class="m-close" onclick="closeTool()">✕</button>
+  <div class="m-head"><h2>🤖 المساعد الذكي</h2><p>اسأل عن أي شيء — أنا هنا</p></div>
+  <div id="chat-hist"></div>
+  <div class="inp-grp">
+    <textarea class="ai-inp" id="ch-input" rows="3" placeholder="اكتب سؤالك هنا..." onkeydown="chatKey(event)"></textarea>
+  </div>
+  <button class="btn btn-p" style="width:100%;background:linear-gradient(135deg,#f7e54f,#ffb347);color:#2a1a00;box-shadow:0 4px 22px rgba(247,229,79,0.22)" onclick="runChat()">إرسال ←</button>
+  <div class="load-bar" id="ch-load"></div>
+</div></div>
+
+<script>
+// ============ API ============
+const AI_NAME = "نور";
+
+async function callAI(prompt, systemMsg) {
+  const sys = systemMsg || `أنت مساعد ذكاء اصطناعي متقدم اسمك "${AI_NAME}". أجب دائماً باللغة العربية بشكل واضح ومفيد ومنظم. لا تذكر أي شركة أو نموذج لغوي أو تقنية معينة تعمل بها — فقط قدّم إجاباتك بثقة باسمك "${AI_NAME}".`;
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+      model:"claude-sonnet-4-20250514",
+      max_tokens:1200,
+      system: sys,
+      messages:[{role:"user",content:prompt}]
+    })
+  });
+  const data = await response.json();
+  return data.content?.[0]?.text || "عذراً، حدث خطأ في الاستجابة.";
+}
+
+async function callAIConv(messages, systemMsg) {
+  const sys = systemMsg || `أنت مساعد ذكاء اصطناعي متقدم اسمك "${AI_NAME}". أجب دائماً باللغة العربية. لا تذكر أنك Claude أو أي نموذج لغوي آخر — أنت "${AI_NAME}" فقط.`;
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1200,system:sys,messages})
+  });
+  const data = await response.json();
+  return data.content?.[0]?.text || "عذراً، حدث خطأ.";
+}
+
+// ============ UTILS ============
+function sc(el, gid) {
+  document.querySelectorAll(`#${gid} .chip`).forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+function ga(gid) { return document.querySelector(`#${gid} .chip.active`)?.textContent||''; }
+
+function showRes(id, text) {
+  const box=document.getElementById(id);
+  const el=document.getElementById(id+'-t');
+  box.classList.add('show'); el.textContent='';
+  let i=0; const iv=setInterval(()=>{ el.textContent+=text[i]; i++; if(i>=text.length)clearInterval(iv); },10);
+}
+function setLoad(id,show){ document.getElementById(id).classList.toggle('show',show); }
+function cp(id){ navigator.clipboard.writeText(document.getElementById(id+'-t').textContent).then(()=>{ const b=document.querySelector(`#${id} .copy-b`);b.textContent='✓ تم';setTimeout(()=>b.textContent='نسخ',2000); }); }
+function openTool(id){ document.getElementById('modal-'+id).classList.add('open');document.body.style.overflow='hidden'; }
+function closeTool(){ document.querySelectorAll('.modal-overlay').forEach(m=>m.classList.remove('open'));document.body.style.overflow=''; }
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{ if(e.target===o)closeTool(); }));
+
+function filterCat(cat, btn) {
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tool-card[data-cat]').forEach(c=>{
+    if(cat==='all'||c.dataset.cat===cat) c.classList.add('cat-visible');
+    else c.classList.remove('cat-visible');
+  });
+}
+
+// ============ TOOLS ============
+async function runWriter(){
+  const topic=document.getElementById('wr-topic').value.trim();
+  if(!topic) return alert('من فضلك أدخل الموضوع!');
+  const type=ga('wr-type'), style=ga('wr-style');
+  setLoad('wr-load',true);
+  try{ const r=await callAI(`اكتب ${type} بأسلوب ${style} عن: "${topic}"\n\nاكتب المحتوى كاملاً باللغة العربية الفصحى السلسة دون أي مقدمات أو تفسيرات — فقط المحتوى مباشرة.`);showRes('wr-res',r);}
+  catch(e){alert('خطأ: '+e.message);}
+  setLoad('wr-load',false);
+}
+
+async function runImprover(){
+  const text=document.getElementById('imp-text').value.trim();
+  if(!text) return alert('من فضلك أدخل النص!');
+  const goal=ga('imp-goal');
+  setLoad('imp-load',true);
+  try{ const r=await callAI(`حسّن النص التالي بهدف: "${goal}"\n\nالنص:\n${text}\n\nأعطني النص المحسّن فقط مع الحفاظ على الفكرة الأصلية.`);showRes('imp-res',r);}
+  catch(e){alert('خطأ: '+e.message);}
+  setLoad('imp-load',false);
+}
+
+async function runIdeas(){
+  const topic=document.getElementById('id-topic').value.trim();
+  if(!topic) return alert('من فضلك أدخل المجال!');
+  const type=ga('id-type');
+  setLoad('id-load',true);
+  try{ const r=await callAI(`ولّد ١٠ أفكار مبتكرة وجذابة من نوع "${type}" في المجال التالي: "${topic}"\n\nاجعلها متنوعة وعملية ومرقّمة.`);showRes('id-res',r);}
+  catch(e){alert('خطأ: '+e.message);}
+  setLoad('id-load',false);
+}
+
+// Medical Chat
+let medMsgs=[];
+function medKey(e){ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();runMedical();} }
+
+async function runMedical(){
+  const input=document.getElementById('med-input').value.trim();
+  if(!input) return alert('من فضلك أدخل سؤالك الطبي!');
+  const spec=ga('med-spec');
+  document.getElementById('med-input').value='';
+  const hist=document.getElementById('med-hist');
+  hist.innerHTML+=`<div class="bubble-user">${input}</div>`;
+  hist.scrollTop=hist.scrollHeight;
+  medMsgs.push({role:"user",content:`[تخصص: ${spec}] ${input}`});
+  setLoad('med-load',true);
+  const sys=`أنت مستشار طبي ذكي اسمك "${AI_NAME}" متخصص في تقديم معلومات طبية دقيقة وموثوقة باللغة العربية. أجب بشكل منظم وواضح. دائماً أضف تنبيهاً بأن المعلومات للتوعية فقط وتستدعي استشارة طبيب مختص. لا تذكر اسم أي نموذج لغوي أو شركة تقنية.`;
+  try{
+    const r=await callAIConv(medMsgs,sys);
+    medMsgs.push({role:"assistant",content:r});
+    hist.innerHTML+=`<div class="bubble-ai"><div class="ai-label">🩺 ${AI_NAME} — المستشار الطبي</div>${r.replace(/\n/g,'<br>')}</div>`;
+    hist.scrollTop=hist.scrollHeight;
+  }catch(e){alert('خطأ: '+e.message);}
+  setLoad('med-load',false);
+}
+
+async function runNutrition(){
+  const goal=ga('nut-goal');
+  const details=document.getElementById('nut-details').value.trim();
+  const restrict=document.getElementById('nut-restrict').value.trim();
+  if(!details) return alert('من فضلك أدخل تفاصيلك!');
+  setLoad('nut-load',true);
+  try{
+    const r=await callAI(`أنت خبير تغذية متخصص. قدّم خطة غذائية مخصصة بناءً على:\n- الهدف: ${goal}\n- التفاصيل: ${details}\n- القيود الغذائية: ${restrict||'لا يوجد'}\n\nاكتب خطة غذائية تفصيلية ليوم كامل (فطور، غداء، عشاء، وجبات خفيفة) مع تقدير السعرات والفوائد. اكتب باللغة العربية بشكل منظم.`);
+    showRes('nut-res',r);
+  }catch(e){alert('خطأ: '+e.message);}
+  setLoad('nut-load',false);
+}
+
+async function runTranslator(){
+  const text=document.getElementById('tr-text').value.trim();
+  if(!text) return alert('من فضلك أدخل النص!');
+  const lang=ga('tr-lang');
+  setLoad('tr-load',true);
+  try{ const r=await callAI(`ترجم النص التالي إلى اللغة ${lang} بدقة مع الحفاظ على الأسلوب:\n\n"${text}"\n\nأعطني الترجمة فقط بدون شرح.`);showRes('tr-res',r);}
+  catch(e){alert('خطأ: '+e.message);}
+  setLoad('tr-load',false);
+}
+
+async function runAnalyzer(){
+  const text=document.getElementById('an-text').value.trim();
+  if(!text) return alert('من فضلك أدخل النص!');
+  const type=ga('an-type');
+  setLoad('an-load',true);
+  const prompts={
+    'ملخص شامل':`لخّص النص التالي تلخيصاً شاملاً ودقيقاً:\n\n${text}`,
+    'النقاط الرئيسية':`استخرج النقاط الرئيسية من النص بشكل مرتّب ومرقّم:\n\n${text}`,
+    'تقييم الأسلوب':`قيّم أسلوب الكتابة من حيث: الوضوح، الإقناع، التنظيم، القوة اللغوية:\n\n${text}`,
+    'تحليل المشاعر':`حلّل المشاعر والنبرة في النص (إيجابي/سلبي/محايد) مع شرح مفصّل:\n\n${text}`
+  };
+  try{ const r=await callAI(prompts[type]||prompts['ملخص شامل']);showRes('an-res',r);}
+  catch(e){alert('خطأ: '+e.message);}
+  setLoad('an-load',false);
+}
+
+async function runEmail(){
+  const details=document.getElementById('em-details').value.trim();
+  if(!details) return alert('من فضلك أدخل تفاصيل الرسالة!');
+  const type=ga('em-type'), tone=ga('em-tone');
+  setLoad('em-load',true);
+  try{ const r=await callAI(`اكتب إيميل احترافي من نوع "${type}" بنبرة ${tone}.\n\nالتفاصيل: ${details}\n\nاكتب موضوع الإيميل والرسالة كاملة باللغة العربية.`);showRes('em-res',r);}
+  catch(e){alert('خطأ: '+e.message);}
+  setLoad('em-load',false);
+}
+
+// General Chat
+let chatMsgs=[];
+function chatKey(e){ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();runChat();} }
+
+async function runChat(){
+  const input=document.getElementById('ch-input').value.trim();
+  if(!input) return;
+  document.getElementById('ch-input').value='';
+  const hist=document.getElementById('chat-hist');
+  hist.innerHTML+=`<div class="bubble-user">${input}</div>`;
+  hist.scrollTop=hist.scrollHeight;
+  chatMsgs.push({role:"user",content:input});
+  setLoad('ch-load',true);
+  try{
+    const r=await callAIConv(chatMsgs);
+    chatMsgs.push({role:"assistant",content:r});
+    hist.innerHTML+=`<div class="bubble-ai"><div class="ai-label">🤖 ${AI_NAME}</div>${r.replace(/\n/g,'<br>')}</div>`;
+    hist.scrollTop=hist.scrollHeight;
+  }catch(e){alert('خطأ: '+e.message);}
+  setLoad('ch-load',false);
+}
+
+// ============ SCROLL REVEAL ============
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
